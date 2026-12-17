@@ -28,7 +28,7 @@ function clean(value: unknown): string {
 }
 
 function toStop(name: unknown, lat: unknown, lng: unknown, address?: unknown): ParsedStop | null {
-  const label = clean(name) || clean(address)
+  const label = clean(name).replace(/\*\*|__|`/g, '') || clean(address)
   if (!label) return null
 
   const latitude = Number(lat)
